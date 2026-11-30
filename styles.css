@@ -1,0 +1,253 @@
+/* ============================================================
+   COLORS — change these four lines to recolor the whole page
+   ============================================================ */
+:root {
+  --bg:        #121417;  /* page background, near black */
+  --panel:     #1A1D21;  /* cards and skill boxes */
+  --line:      #2B3037;  /* thin lines and borders */
+  --text:      #E7E9EC;  /* main text, light gray */
+  --muted:     #9AA3AC;  /* smaller, softer text */
+  --accent:    #C8CDD3;  /* your name and section titles */
+}
+
+
+/* ============================================================
+   BASE — applies to the whole page
+   ============================================================ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  padding: 40px 16px;
+}
+
+.page {
+  max-width: 820px;      /* the "paper" width */
+  margin: 0 auto;
+}
+
+
+/* ============================================================
+   HEADER — name, job title, contact
+   ============================================================ */
+.header {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 28px;
+  margin-bottom: 36px;
+}
+
+/* Photo on the left, your details on the right */
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+/* The round photo. Change its size by editing these two numbers. */
+.photo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;       /* 50% makes a circle; use 10px for a square */
+  object-fit: cover;        /* crops your picture to fit, no stretching */
+  border: 2px solid var(--line);
+  flex-shrink: 0;           /* stops the photo shrinking */
+  background: var(--panel);
+}
+
+.header-text {
+  flex: 1;                  /* the text takes the rest of the width */
+  min-width: 0;
+}
+
+h1 {
+  font-size: 40px;
+  letter-spacing: 1px;
+  color: var(--accent);
+  line-height: 1.1;
+}
+
+.job-title {
+  margin-top: 6px;
+  font-size: 17px;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;       /* wraps onto a second line on small screens */
+  gap: 8px 18px;
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+a {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+
+a:hover {
+  border-bottom-color: var(--accent);
+}
+
+.summary {
+  margin-top: 18px;
+  max-width: 640px;
+  color: var(--muted);
+}
+
+.tip {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+
+/* ============================================================
+   SECTIONS — Work, Education, Skills, Projects
+   ============================================================ */
+.section {
+  margin-bottom: 34px;
+}
+
+h2 {
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+
+
+/* ============================================================
+   ENTRIES — one job, school or project
+   ============================================================ */
+.entry {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+
+.entry-head {
+  display: flex;
+  justify-content: space-between;   /* title on the left, dates on the right */
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.company {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.dates {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;   /* keeps the dates on one line */
+}
+
+.entry ul {
+  margin-top: 12px;
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+.entry li {
+  margin-bottom: 4px;
+}
+
+
+/* ============================================================
+   SKILLS — small gray chips
+   ============================================================ */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.skills > div {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.skills-label {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tags li {
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #22262B;
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
+
+/* ============================================================
+   PHONES — stack the dates under the title
+   ============================================================ */
+@media (max-width: 600px) {
+  body { padding: 24px 14px; }
+  h1 { font-size: 30px; }
+  .entry-head { display: block; }
+  .dates { margin-top: 6px; }
+
+  /* Photo on top, details underneath */
+  .header-inner { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .photo { width: 96px; height: 96px; }
+}
+
+
+/* ============================================================
+   PRINTING — turns the page black on white so it can be saved
+   as a PDF. Edit your details first, then press Ctrl+P.
+   ============================================================ */
+@media print {
+  body { background: #fff; color: #1a1a1a; padding: 0; }
+  .entry, .skills > div { background: #fff; border-color: #ddd; }
+  .tip { display: none; }
+  h1, h2, h3 { color: #111; }
+  .photo { border-color: #ddd; }
+  .job-title, .company, .dates, .summary, .entry ul, .skills-label { color: #444; }
+  a { color: #1a1a1a; border: none; }
+  .tags li { background: #f2f2f2; border-color: #ddd; color: #1a1a1a; }
+}
